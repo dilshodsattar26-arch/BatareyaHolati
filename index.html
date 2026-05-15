@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Batareya Holati</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #111827; color: #f9fafb; }
+    .card { background: #1f2937; padding: 25px; border-radius: 16px; text-align: center; width: 320px; }
+    .bar { height: 24px; background: #374151; border-radius: 12px; overflow: hidden; margin: 15px 0; }
+    .fill { height: 100%; background: #10b981; width: 0%; transition: width 0.5s; }
+    p { margin: 5px 0; font-size: 1.1rem; }
+    #status { color: #60a5fa; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>🔋 Batareya Holati</h3>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p id="level">Yuklanmoqda...</p>
+    <p id="status"></p>
+  </div>
+  <script>
+    if ('getBattery' in navigator) {
+      navigator.getBattery().then(b => {
+        const upd = () => {
+          const pct = Math.round(b.level * 100);
+          document.getElementById('level').textContent = `Zaryad: ${pct}%`;
+          document.getElementById('fill').style.width = pct + '%';
+          document.getElementById('fill').style.background = pct > 20 ? '#10b981' : '#ef4444';
+          document.getElementById('status').textContent = b.charging ? '⚡ Quvvatlanmoqda' : '🔋 Ishlatilmoqda';
+        };
+        upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd);
+      });
+    } else { document.getElementById('level').textContent = "⚠️ Brauzer qo'llab-quvvatlamaydi"; }
+  </script>
+</body>
+</html>
